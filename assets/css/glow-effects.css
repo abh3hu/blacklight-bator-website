@@ -1,0 +1,130 @@
+/**
+ * Glow Pulse Animations for Key Elements
+ * Enhanced glow effects for important UI elements
+ */
+
+/* Glow Pulse on Key Elements */
+.glow-pulse {
+  animation: glow-pulse-blue 2s ease-in-out infinite;
+}
+
+.glow-pulse-multicolor {
+  animation: glow-pulse-multicolor 3s ease-in-out infinite;
+}
+
+/* Hero Tagline Glow */
+.hero-tagline.glow-pulse {
+  text-shadow: 
+    0 0 10px var(--color-neon-blue),
+    0 0 20px var(--color-neon-blue),
+    0 0 30px var(--color-neon-blue),
+    0 0 40px var(--color-violet);
+  animation: glow-pulse-multicolor 3s ease-in-out infinite;
+}
+
+/* Countdown Timer Glow */
+.countdown-value {
+  animation: glow-pulse-blue 2s ease-in-out infinite;
+}
+
+/* Navigation Logo Glow */
+.navbar-logo {
+  animation: glow-pulse-blue 3s ease-in-out infinite;
+}
+
+/* Button Hover Glow Enhancement */
+.btn-primary {
+  transition: all var(--transition-base);
+}
+
+.btn-primary:hover {
+  box-shadow: var(--glow-effect-multicolor);
+  animation: glow-pulse-multicolor 1s ease-in-out infinite;
+}
+
+/* Email Signup Section Glow */
+.email-signup-section {
+  box-shadow: 
+    0 0 20px rgba(0, 243, 255, 0.3),
+    0 0 40px rgba(0, 243, 255, 0.1);
+  animation: glow-pulse-blue 4s ease-in-out infinite;
+}
+
+/* Product Card Glow (for future Task #5) */
+.product-card {
+  transition: box-shadow var(--transition-base);
+}
+
+.product-card:hover {
+  box-shadow: var(--glow-effect-multicolor);
+}
+
+/* Section-Specific Background Variants */
+.hero {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 243, 255, 0.05) 0%,
+    rgba(157, 0, 255, 0.05) 50%,
+    transparent 100%
+  );
+}
+
+.teaser-section {
+  background: radial-gradient(
+    ellipse at top,
+    rgba(255, 0, 255, 0.03) 0%,
+    transparent 50%
+  );
+}
+
+/* GSAP Enhanced Animation Styles */
+.geometric-container.gsap-enhanced {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: var(--z-background);
+}
+
+.triangle-gsap,
+.glowing-line-gsap {
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}
+
+/* Performance Optimizations */
+@media (max-width: 768px) {
+  /* Reduce animation complexity on mobile */
+  .hero-tagline.glow-pulse {
+    animation-duration: 4s;
+  }
+  
+  .countdown-value {
+    animation-duration: 3s;
+  }
+  
+  /* Reduce glow intensity on mobile */
+  .email-signup-section {
+    box-shadow: 
+      0 0 10px rgba(0, 243, 255, 0.2),
+      0 0 20px rgba(0, 243, 255, 0.1);
+  }
+}
+
+/* Reduced Motion Override */
+@media (prefers-reduced-motion: reduce) {
+  .glow-pulse,
+  .glow-pulse-multicolor,
+  .hero-tagline.glow-pulse,
+  .countdown-value,
+  .navbar-logo,
+  .email-signup-section {
+    animation: none;
+    text-shadow: var(--glow-effect-blue);
+  }
+}
+

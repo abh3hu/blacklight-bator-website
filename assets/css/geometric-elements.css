@@ -1,0 +1,162 @@
+/**
+ * Geometric Accent Elements
+ * Triangles, grids, glowing lines for cyberpunk aesthetic
+ */
+
+/* Geometric Container */
+.geometric-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: var(--z-background);
+}
+
+/* Triangle Elements */
+.triangle {
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  opacity: 0.2;
+  animation: float 6s ease-in-out infinite;
+}
+
+.triangle-blue {
+  border-color: transparent transparent var(--color-neon-blue) transparent;
+}
+
+.triangle-magenta {
+  border-color: transparent transparent var(--color-magenta) transparent;
+}
+
+.triangle-violet {
+  border-color: transparent transparent var(--color-violet) transparent;
+}
+
+.triangle-orange {
+  border-color: transparent transparent var(--color-cyber-orange) transparent;
+}
+
+/* Glowing Lines */
+.glowing-line {
+  position: absolute;
+  background: var(--gradient-neon-blue);
+  opacity: 0.3;
+  filter: blur(1px);
+}
+
+.glowing-line-horizontal {
+  width: 100px;
+  height: 2px;
+}
+
+.glowing-line-vertical {
+  width: 2px;
+  height: 100px;
+}
+
+.glowing-line-diagonal {
+  width: 100px;
+  height: 2px;
+  transform-origin: left center;
+}
+
+/* Grid Pattern */
+.grid-pattern {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    linear-gradient(rgba(0, 243, 255, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 243, 255, 0.1) 1px, transparent 1px);
+  background-size: 50px 50px;
+  opacity: 0.3;
+  animation: glow-pulse 4s ease-in-out infinite;
+}
+
+.grid-pattern-dense {
+  background-size: 25px 25px;
+}
+
+.grid-pattern-sparse {
+  background-size: 100px 100px;
+}
+
+/* Hexagon Pattern */
+.hexagon {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  background: transparent;
+  border: 2px solid var(--color-neon-blue);
+  opacity: 0.2;
+  clip-path: polygon(30% 0%, 70% 0%, 100% 50%, 70% 100%, 30% 100%, 0% 50%);
+  animation: rotate-slow 20s linear infinite;
+}
+
+/* Dot Grid */
+.dot-grid {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-image: radial-gradient(circle, var(--color-neon-blue) 1px, transparent 1px);
+  background-size: 30px 30px;
+  opacity: 0.15;
+}
+
+/* Animated Circle */
+.animated-circle {
+  position: absolute;
+  border: 1px solid var(--color-neon-blue);
+  border-radius: 50%;
+  opacity: 0.2;
+  animation: scale-in 2s ease-out infinite alternate;
+}
+
+/* Geometric Accent Mixins */
+.geometric-accent {
+  position: relative;
+  overflow: hidden;
+}
+
+.geometric-accent::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: 
+    linear-gradient(45deg, transparent 30%, rgba(0, 243, 255, 0.05) 50%, transparent 70%),
+    linear-gradient(-45deg, transparent 30%, rgba(255, 0, 255, 0.05) 50%, transparent 70%);
+  animation: rotate-slow 30s linear infinite;
+  pointer-events: none;
+}
+
+/* Utility Classes */
+.geometric-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: var(--z-background);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 767px) {
+  .grid-pattern {
+    background-size: 30px 30px;
+  }
+  
+  .hexagon {
+    width: 40px;
+    height: 40px;
+  }
+}
+

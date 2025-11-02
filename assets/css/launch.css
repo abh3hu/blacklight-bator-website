@@ -1,0 +1,241 @@
+/**
+ * Launch State Styles
+ * Styling for launch transition and celebratory animations
+ */
+
+/* Launch Celebration Overlay */
+.launch-celebration {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.95);
+  backdrop-filter: blur(20px);
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.5s ease, visibility 0.5s ease;
+  cursor: pointer;
+}
+
+.launch-celebration .celebration-content {
+  cursor: default;
+}
+
+.launch-celebration.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.launch-celebration.fade-out {
+  opacity: 0;
+}
+
+.celebration-content {
+  text-align: center;
+  animation: scale-in 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.celebration-icon {
+  font-size: 6rem;
+  margin-bottom: var(--spacing-lg);
+  animation: bounce 1s ease-in-out infinite;
+}
+
+.celebration-title {
+  font-size: var(--font-size-hero);
+  font-weight: var(--font-weight-extrabold);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-wider);
+  background: var(--gradient-cyber);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: var(--spacing-md);
+  text-shadow: var(--glow-effect-multicolor);
+  animation: glow-pulse-multicolor 2s ease-in-out infinite;
+}
+
+.celebration-subtitle {
+  font-size: var(--font-size-xl);
+  color: var(--color-text-secondary);
+}
+
+/* Celebration Close Button */
+.celebration-close {
+  position: absolute;
+  top: var(--spacing-xl);
+  right: var(--spacing-xl);
+  width: 48px;
+  height: 48px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.5);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-4xl);
+  font-weight: var(--font-weight-normal);
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-base);
+  z-index: 10001;
+  padding: 0;
+  outline: none;
+}
+
+.celebration-close span {
+  display: block;
+  margin-top: -4px; /* Slight adjustment for visual centering */
+  line-height: 1;
+}
+
+.celebration-close:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--color-neon-blue);
+  color: var(--color-neon-blue);
+  box-shadow: var(--glow-effect-blue);
+  transform: scale(1.1);
+}
+
+.celebration-close:active {
+  transform: scale(0.95);
+}
+
+.celebration-close:focus {
+  outline: 2px solid var(--color-neon-blue);
+  outline-offset: 2px;
+}
+
+/* Mobile responsive close button */
+@media (max-width: 767px) {
+  .celebration-close {
+    top: var(--spacing-lg);
+    right: var(--spacing-lg);
+    width: 40px;
+    height: 40px;
+    font-size: var(--font-size-3xl);
+  }
+}
+
+/* Launched Message (replaces countdown) */
+.launched-message {
+  text-align: center;
+  padding: var(--spacing-xl);
+  animation: fade-in-up 0.8s ease-out;
+}
+
+.launched-icon {
+  font-size: 4rem;
+  margin-bottom: var(--spacing-md);
+  animation: bounce 2s ease-in-out infinite;
+}
+
+.launched-text {
+  font-size: var(--font-size-4xl);
+  font-weight: var(--font-weight-extrabold);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-wider);
+  color: var(--color-neon-blue);
+  text-shadow: var(--glow-effect-blue);
+  margin-bottom: var(--spacing-sm);
+  animation: glow-pulse-blue 2s ease-in-out infinite;
+}
+
+.launched-subtext {
+  font-size: var(--font-size-lg);
+  color: var(--color-text-secondary);
+}
+
+/* Product Card Launched State */
+.product-card.launched .coming-soon-overlay {
+  display: none;
+}
+
+.product-card.launched {
+  border-color: var(--color-neon-blue);
+  box-shadow: var(--glow-effect-blue);
+}
+
+.product-card.pre-launch .add-to-cart {
+  cursor: not-allowed;
+}
+
+/* Add to Cart Button Launch State */
+.add-to-cart.pulse-animation {
+  animation: pulse-button 2s ease-in-out;
+}
+
+@keyframes pulse-button {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: var(--glow-effect-blue);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: var(--glow-effect-multicolor);
+  }
+}
+
+.add-to-cart:not(.disabled):not(.sold-out) {
+  cursor: pointer;
+}
+
+/* Coming Soon Overlay Fade Out */
+.coming-soon-overlay.fade-out {
+  animation: fade-out-overlay 1s ease-out forwards;
+}
+
+@keyframes fade-out-overlay {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* Bounce Animation */
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+/* Responsive */
+@media (max-width: 767px) {
+  .celebration-icon {
+    font-size: 4rem;
+  }
+  
+  .celebration-title {
+    font-size: var(--font-size-4xl);
+  }
+  
+  .launched-text {
+    font-size: var(--font-size-3xl);
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .launch-celebration,
+  .celebration-content,
+  .celebration-icon,
+  .launched-message,
+  .launched-icon,
+  .launched-text,
+  .add-to-cart.pulse-animation {
+    animation: none;
+  }
+}
+

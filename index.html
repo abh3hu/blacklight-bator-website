@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Get your Blacklight Bator Box — Coming Dec 15. Limited edition drop.">
+  <title>Blacklight Bator Box — Coming Dec 15</title>
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+      <div class="navbar-container">
+        <a href="/" class="navbar-logo">BLACKLIGHT BATOR</a>
+        <button class="navbar-toggle" aria-label="Toggle menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <ul class="navbar-menu">
+          <li><a href="/" class="navbar-link">Home</a></li>
+          <li><a href="product.html" class="navbar-link">Product</a></li>
+          <li><a href="#contact" class="navbar-link">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Navigation Spacer -->
+    <div class="nav-spacer"></div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-background" data-parallax="0.3"></div>
+      
+      <div class="hero-content">
+        <h1 class="hero-tagline glow-pulse">Get your Blacklight Bator Box — Coming Dec 15</h1>
+        <p class="hero-subtitle">Limited Edition. Exclusive Drop. Premium Experience.</p>
+
+        <!-- Countdown Timer -->
+        <div class="countdown-container">
+          <div class="countdown-label">Launching in</div>
+          <div class="countdown-display" id="countdown-display">
+            <div class="countdown-unit" data-unit="days">
+              <div class="countdown-value">00</div>
+              <div class="countdown-label-unit">Days</div>
+            </div>
+            <div class="countdown-unit" data-unit="hours">
+              <div class="countdown-value">00</div>
+              <div class="countdown-label-unit">Hours</div>
+            </div>
+            <div class="countdown-unit" data-unit="minutes">
+              <div class="countdown-value">00</div>
+              <div class="countdown-label-unit">Minutes</div>
+            </div>
+            <div class="countdown-unit" data-unit="seconds">
+              <div class="countdown-value">00</div>
+              <div class="countdown-label-unit">Seconds</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Email Signup Form -->
+        <div class="email-signup-section">
+          <h2 class="email-signup-title">Notify Me When It Launches</h2>
+          <form id="email-signup-form" class="email-form">
+            <div class="email-form-group">
+              <input 
+                type="email" 
+                name="email" 
+                class="form-input" 
+                placeholder="Enter your email"
+                required
+                aria-label="Email address"
+              >
+            </div>
+            <div class="email-form-group">
+              <input 
+                type="text" 
+                name="firstName" 
+                class="form-input" 
+                placeholder="First name (optional)"
+                aria-label="First name"
+              >
+            </div>
+            <div class="email-form-group">
+              <div class="form-checkbox">
+                <input 
+                  type="checkbox" 
+                  name="ageVerification" 
+                  id="ageVerification"
+                  required
+                >
+                <label for="ageVerification">
+                  I confirm that I am 18 years of age or older
+                </label>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary w-full">Notify Me</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Teaser Images Section -->
+    <section class="teaser-section reveal-section">
+      <div class="teaser-content">
+        <h2 class="teaser-title">What's Inside?</h2>
+        <div class="teaser-grid">
+          <div class="teaser-item reveal-section">
+            <div class="teaser-overlay">
+              <p class="teaser-caption">Premium Quality</p>
+            </div>
+            <!-- Placeholder for teaser image -->
+            <div style="width: 100%; height: 100%; background: linear-gradient(135deg, rgba(0, 243, 255, 0.2), rgba(255, 0, 255, 0.2)); display: flex; align-items: center; justify-content: center; color: var(--color-text-muted);">
+              <p>Teaser Image 1</p>
+            </div>
+          </div>
+          <div class="teaser-item reveal-section">
+            <div class="teaser-overlay">
+              <p class="teaser-caption">Exclusive Design</p>
+            </div>
+            <!-- Placeholder for teaser image -->
+            <div style="width: 100%; height: 100%; background: linear-gradient(135deg, rgba(157, 0, 255, 0.2), rgba(255, 145, 0, 0.2)); display: flex; align-items: center; justify-content: center; color: var(--color-text-muted);">
+              <p>Teaser Image 2</p>
+            </div>
+          </div>
+          <div class="teaser-item reveal-section">
+            <div class="teaser-overlay">
+              <p class="teaser-caption">Limited Edition</p>
+            </div>
+            <!-- Placeholder for teaser image -->
+            <div style="width: 100%; height: 100%; background: linear-gradient(135deg, rgba(0, 243, 255, 0.2), rgba(157, 0, 255, 0.2)); display: flex; align-items: center; justify-content: center; color: var(--color-text-muted);">
+              <p>Teaser Image 3</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" id="contact">
+      <div class="footer-container">
+        <div class="footer-content">
+          <p class="footer-disclaimer">
+            Products are intended for adult use (18+) only. By accessing this site, you confirm that you are of legal age in your jurisdiction to view adult-oriented content and purchase adult products.
+          </p>
+          <p class="footer-copyright">
+            © 2025 Blacklight Bator Box. All rights reserved.
+          </p>
+        </div>
+      </div>
+    </footer>
+  </div>
+  
+  <!-- GSAP for Enhanced Animations -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/gsap.min.js"></script>
+  
+  <!-- Scripts -->
+  <!-- Config - Load first for centralized configuration -->
+  <script src="assets/js/config.js"></script>
+  <!-- Dynamic Launch Text - Update text based on launch state -->
+  <script src="assets/js/dynamic-launch-text.js"></script>
+  <!-- Analytics - Load first to track all events -->
+  <script src="assets/js/analytics.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/countdown.js"></script>
+  <script src="assets/js/scroll-reveal.js"></script>
+  <script src="assets/js/email-form.js"></script>
+  <script src="assets/js/launch-state.js"></script>
+  <script src="assets/js/parallax.js"></script>
+  <script src="assets/js/background-animations.js"></script>
+  
+  <!-- Mobile Menu Toggle -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const toggle = document.querySelector('.navbar-toggle');
+      const menu = document.querySelector('.navbar-menu');
+      
+      if (toggle && menu) {
+        toggle.addEventListener('click', () => {
+          menu.classList.toggle('active');
+        });
+        
+        // Close menu when clicking a link
+        const menuLinks = menu.querySelectorAll('.navbar-link');
+        menuLinks.forEach(link => {
+          link.addEventListener('click', () => {
+            menu.classList.remove('active');
+          });
+        });
+      }
+    });
+  </script>
+</body>
+</html>
+
