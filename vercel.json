@@ -1,0 +1,44 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "api/subscribe.js",
+      "use": "@vercel/node"
+    },
+    {
+      "src": "api/inventory.js",
+      "use": "@vercel/node"
+    },
+    {
+      "src": "api/checkout.js",
+      "use": "@vercel/node"
+    },
+    {
+      "src": "api/launch-state.js",
+      "use": "@vercel/node"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/api/subscribe",
+      "dest": "api/subscribe.js"
+    },
+    {
+      "src": "/api/inventory",
+      "dest": "api/inventory.js"
+    },
+    {
+      "src": "/api/checkout",
+      "dest": "api/checkout.js"
+    },
+    {
+      "src": "/api/launch-state",
+      "dest": "api/launch-state.js"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/$1"
+    }
+  ]
+}
+

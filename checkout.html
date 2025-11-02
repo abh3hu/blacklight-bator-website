@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Checkout - Blacklight Bator Box">
+  <title>Checkout — Blacklight Bator Box</title>
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+      <div class="navbar-container">
+        <a href="/" class="navbar-logo">BLACKLIGHT BATOR</a>
+        <button class="navbar-toggle" aria-label="Toggle menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <ul class="navbar-menu">
+          <li><a href="/" class="navbar-link">Home</a></li>
+          <li><a href="product.html" class="navbar-link">Product</a></li>
+          <li><a href="/#contact" class="navbar-link">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="nav-spacer"></div>
+
+    <!-- Checkout Section -->
+    <section class="checkout-section" style="min-height: 80vh; display: flex; align-items: center; justify-content: center; padding: var(--spacing-3xl) var(--spacing-md);">
+      <div class="checkout-container" style="max-width: 600px; width: 100%; text-align: center;">
+        <h1 class="checkout-title" style="font-size: var(--font-size-4xl); margin-bottom: var(--spacing-xl); color: var(--color-neon-blue);">
+          Checkout
+        </h1>
+        
+        <div class="checkout-content" style="background: rgba(0, 0, 0, 0.6); border: 2px solid rgba(0, 243, 255, 0.3); border-radius: var(--radius-lg); padding: var(--spacing-2xl);">
+          <p style="color: var(--color-text-secondary); margin-bottom: var(--spacing-lg);">
+            This is a placeholder checkout page. In production, this would integrate with your payment gateway (CCBill, Epoch, or SegPay).
+          </p>
+          
+          <div class="checkout-info" style="margin: var(--spacing-xl) 0;">
+            <p style="color: var(--color-text-muted); font-size: var(--font-size-sm);">
+              Session ID: <span id="session-id">Loading...</span>
+            </p>
+          </div>
+          
+          <div class="checkout-placeholder" style="padding: var(--spacing-xl); background: rgba(0, 243, 255, 0.1); border-radius: var(--radius-md); margin: var(--spacing-lg) 0;">
+            <p style="color: var(--color-text-secondary); margin-bottom: var(--spacing-md);">
+              Payment integration would appear here
+            </p>
+            <button class="btn btn-secondary" onclick="simulatePayment()" style="margin-top: var(--spacing-md);">
+              Simulate Payment (Test Only)
+            </button>
+          </div>
+          
+          <div style="margin-top: var(--spacing-xl);">
+            <a href="product.html" class="navbar-link">← Back to Products</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Scripts -->
+  <script src="assets/js/main.js"></script>
+  <script>
+    // Get session ID from URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const sessionId = urlParams.get('session');
+    
+    if (sessionId) {
+      document.getElementById('session-id').textContent = sessionId;
+      localStorage.setItem('checkoutSessionId', sessionId);
+    } else {
+      const savedSession = localStorage.getItem('checkoutSessionId');
+      if (savedSession) {
+        document.getElementById('session-id').textContent = savedSession;
+      }
+    }
+
+    // Simulate payment (for testing only)
+    function simulatePayment() {
+      const sessionId = document.getElementById('session-id').textContent;
+      if (sessionId && sessionId !== 'Loading...') {
+        // Redirect with success status
+        window.location.href = `/product.html?session=${sessionId}&status=success`;
+      } else {
+        alert('No session ID found. Please start checkout from the product page.');
+      }
+    }
+
+    // Handle payment callback
+    const status = urlParams.get('status');
+    if (status === 'success') {
+      document.querySelector('.checkout-placeholder').innerHTML = `
+        <div style="color: var(--color-neon-blue);">
+          <p style="font-size: var(--font-size-xl); margin-bottom: var(--spacing-md);">✅ Payment Successful!</p>
+          <p style="color: var(--color-text-secondary);">Redirecting to order confirmation...</p>
+        </div>
+      `;
+      
+      setTimeout(() => {
+        window.location.href = '/product.html';
+      }, 2000);
+    }
+  </script>
+</body>
+</html>
+

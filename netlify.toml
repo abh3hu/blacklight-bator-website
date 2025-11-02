@@ -1,0 +1,33 @@
+# Netlify Configuration
+
+[build]
+  functions = "netlify/functions"
+  publish = "."
+
+# Redirect API routes to serverless functions
+[[redirects]]
+  from = "/api/subscribe"
+  to = "/.netlify/functions/subscribe"
+  status = 200
+
+[[redirects]]
+  from = "/api/inventory"
+  to = "/.netlify/functions/inventory"
+  status = 200
+
+[[redirects]]
+  from = "/api/checkout"
+  to = "/.netlify/functions/checkout"
+  status = 200
+
+[[redirects]]
+  from = "/api/launch-state"
+  to = "/.netlify/functions/launch-state"
+  status = 200
+
+# Redirect all other routes to index.html (for SPA)
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+

@@ -1,0 +1,163 @@
+🧠 Product Requirements Document (PRD)
+
+Project: Blacklight Bator Box Launch Site
+
+Author: Allen Huynh (aBlacklightBator)
+Launch Date: December 15, 2025
+Version: 1.0 (Aligned Requirements)
+
+⸻
+
+1. 🎯 Overview
+
+Purpose
+Build a visually immersive, mobile-first website to tease and sell the Blacklight Bator Box, a limited 10-unit drop.
+The site must create hype before launch, gather emails, and transition smoothly to checkout when sales open.
+
+Primary Goals
+	•	Sell all 10 boxes within 48 hours of launch.
+	•	Capture at least 200 emails from interested visitors pre-launch.
+	•	Maintain an average session duration of at least 90 seconds (showing high engagement).
+
+⸻
+
+2. 🌈 Brand Identity
+
+Vibe:
+Sleek, futuristic, and neon — more Tron nightclub than Lisa Frank rave.
+Minimalist layout, maximalist motion. The design should glow but not clutter.
+
+Visual References:
+	•	Futuristic cyberpunk club vibes
+	•	Clean geometric accents (triangles, grids, glowing lines)
+	•	Neon gradients (electric blue, magenta, violet, cyber-orange)
+	•	Animated elements with subtle parallax or glow pulse
+
+Typography:
+	•	Sans-serif, bold, all-caps headers
+	•	Lighter, modern subtext
+
+Tone:
+Confident, sleek, and witty — adult-minded but not explicit. The language should hint at pleasure and curiosity rather than describe it.
+
+⸻
+
+3. 📦 Product Lineup
+
+The product is intentionally limited to 10 total units for exclusivity.
+Live counter shows “10 boxes left” → decrements with each order.
+
+3.1 Blacklight Bator Basic Box
+	•	Transparent toy sleeve
+	•	Blacklight reactive lube
+	•	UV bulb
+	•	Bator Balm
+	•	3D-printed Bator Heart wall art
+
+3.2 Blacklight Dick-Lux Edition (future optional variant)
+	•	Upgraded sleeve
+	•	UV lube + UV bulb
+	•	Bator Heart
+	•	Butt plug
+	•	Bator Balm
+	•	“I swear it’s not cum” shirt
+
+3.3 Premium Penis Pleasure Edition (future optional variant)
+	•	Automatic stroker
+	•	LED butt plug
+	•	Upgraded sleeve
+	•	UV lube + UV bulb
+	•	Bator Balm
+	•	Shirt + surprise “load” item
+
+⸻
+
+4. 🖥️ Website Experience
+
+4.1 Landing Page (SFW)
+
+Purpose: Create curiosity and build hype safely.
+
+Features:
+	•	Black background with dynamic neon animations (moving shapes, glow lines).
+	•	Central tagline:
+“Get your Blacklight Bator Box — Coming Dec 15.”
+	•	Countdown timer until launch.
+	•	“Notify Me” email signup form (above the fold).
+	•	Scrolling reveals teaser images and playful hints about what’s inside (without explicit visuals).
+	•	Top navigation bar:
+	•	Home
+	•	Product
+	•	Contact
+
+⸻
+
+4.2 Product Page (18+)
+
+Accessible only after clicking “View Product” and confirming age (18+ prompt).
+
+Sections:
+	1.	Hero section: Main product image, box title, and one-line tagline.
+	2.	Three product cards: Show tiers side by side with glow hover effects.
+	3.	Scroll reveal: Each box’s detailed contents and glam shots.
+	4.	Live purchase counter: “🔥 Only X of 10 boxes left!” (updates live).
+	5.	Add to Cart → links to integrated checkout (one per customer).
+
+Before launch: Purchase disabled, “Coming Soon” overlay visible.
+At launch: Timer ends → “Add to Cart” becomes active → live inventory decrements.
+
+⸻
+
+4.3 Checkout
+	•	Use a trusted, friction-free checkout flow (e.g., Shopify Payments, Stripe).
+	•	Shipping and payment through integrated service.
+	•	Only one purchase allowed per customer account/email.
+
+⸻
+
+5. ⚙️ Technical Requirements
+
+Feature	Description	Priority
+Countdown timer	Displays time until launch	High
+Live inventory counter	Global (10 total units)	High
+Email sign-up form	Stores emails in CRM or Google Sheet	High
+Mobile-first layout	Must function flawlessly on mobile	High
+Adult content gate	Required age verification on product page	High
+CMS for easy photo swap	Replace product images post-launch easily	Medium
+Animated backgrounds	Lightweight CSS/GSAP/WebGL effects	Medium
+Shopify checkout or equivalent	Must support digital inventory + adult items	High
+
+
+⸻
+
+6. 🧱 Platform Options
+
+Platform	Pros	Cons	Verdict
+Shopify (with adult-friendly theme)	Integrated checkout, inventory tracking, responsive themes	Shopify prohibits “adult content or sexual enhancement products” on Shopify Payments — but you can use third-party gateways (e.g., CCBill)	✅ Best for scaling sales if you set up 18+ gateway manually
+Webflow + Gumroad / Stripe integration	Beautiful motion control, better animation, great for one-page hype sites	Harder checkout management, limited stock tracking unless integrated manually	⚙️ Best for launch preview + manual checkout link
+Framer	Gorgeous mobile-first templates, fast to build, easy for email capture	Weak eCommerce tools; need embed for checkout	💡 Best for SFW teaser site; later redirect to adult checkout page
+
+Recommended Setup (Best of Both Worlds):
+→ Public SFW site in Framer/Webflow, showcasing the teaser, countdown, and email form.
+→ “Buy Now” button redirects to a hidden Shopify store (or other adult-compliant checkout portal).
+This keeps compliance clean, SEO-friendly, and visually stunning.
+
+⸻
+
+7. 📧 Email Integration Options
+
+Tool	Pros	Integration Ease	Notes
+Mailchimp	Reliable, branded templates, easy automation	High	Best for early launch campaigns
+ConvertKit	Creator-focused, beautiful landing automations	High	Great for 18+ disclaimers
+Klaviyo	Scales with Shopify easily	Medium	Ideal if you later expand to full shop
+
+Recommendation: Start with Mailchimp — easy form embed, supports age verification notice, and can later integrate into any storefront.
+
+⸻
+
+8. 🔒 Legal & Compliance
+	•	Age gate (18+) on all NSFW content pages.
+	•	Disclaimer in footer: “Products are intended for adult use (18+) only.”
+	•	Payment Gateway: Must use an adult-compliant processor (e.g., CCBill, Epoch, or SegPay) if Shopify Payments declines approval.
+
+⸻

@@ -1,0 +1,191 @@
+{
+  "master": {
+    "tasks": [
+      {
+        "id": "1",
+        "title": "Set up project structure and branding assets",
+        "description": "Initialize the project with a mobile-first framework and establish brand identity assets including color palette, typography, and visual elements.",
+        "details": "Create a new project using a mobile-first framework (based on final platform decision between Framer/Webflow/Shopify). Set up the following:\n\n1. Create project repository\n2. Define color palette with neon gradients (electric blue, magenta, violet, cyber-orange)\n3. Set up typography system with sans-serif, bold, all-caps headers and lighter modern subtext\n4. Create basic geometric accent elements (triangles, grids, glowing lines)\n5. Establish animation guidelines for subtle parallax and glow pulse effects\n6. Set up CSS variables for consistent brand application\n7. Create responsive grid system optimized for mobile-first design\n\nCSS Color Variables:\n```css\n:root {\n  --color-background: #000000;\n  --color-neon-blue: #00f3ff;\n  --color-magenta: #ff00ff;\n  --color-violet: #9d00ff;\n  --color-cyber-orange: #ff9100;\n  --glow-effect: 0 0 10px var(--color-neon-blue);\n}\n```",
+        "testStrategy": "Verify brand consistency across devices using visual regression testing. Ensure color palette, typography, and animations render correctly on mobile, tablet, and desktop viewports. Test animation performance on low-end devices to ensure smooth experience.",
+        "priority": "high",
+        "dependencies": [],
+        "status": "done",
+        "subtasks": [],
+        "complexity": 5,
+        "recommendedSubtasks": 3,
+        "expansionPrompt": "Break down the project structure and branding assets task into subtasks covering: 1) Project initialization and repository setup, 2) Visual identity implementation (colors, typography, CSS variables), and 3) Creation of responsive design elements and animation guidelines.",
+        "updatedAt": "2025-11-02T02:52:38.655Z"
+      },
+      {
+        "id": "2",
+        "title": "Implement SFW landing page with countdown timer",
+        "description": "Create the main landing page with dynamic neon animations, countdown timer, and email signup form that builds curiosity without explicit content.",
+        "details": "Build a visually striking landing page with:\n\n1. Black background with animated neon elements using CSS animations or GSAP\n2. Prominent central tagline: \"Get your Blacklight Bator Box — Coming Dec 15\"\n3. Countdown timer component that calculates time remaining until Dec 15, 2025\n4. Above-the-fold email signup form with validation\n5. Scrolling reveal animations for teaser images using Intersection Observer API\n6. Navigation bar with Home, Product, and Contact links\n7. Footer with legal disclaimers\n\nCountdown Timer Implementation:\n```javascript\nfunction initCountdown() {\n  const launchDate = new Date('December 15, 2025 00:00:00').getTime();\n  \n  const countdownInterval = setInterval(() => {\n    const now = new Date().getTime();\n    const timeRemaining = launchDate - now;\n    \n    const days = Math.floor(timeRemaining / (1000 * 60 * 60 * 24));\n    const hours = Math.floor((timeRemaining % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));\n    const minutes = Math.floor((timeRemaining % (1000 * 60 * 60)) / (1000 * 60));\n    const seconds = Math.floor((timeRemaining % (1000 * 60)) / 1000);\n    \n    document.getElementById('countdown').innerHTML = \n      `${days}d ${hours}h ${minutes}m ${seconds}s`;\n      \n    if (timeRemaining < 0) {\n      clearInterval(countdownInterval);\n      document.getElementById('countdown').innerHTML = \"LAUNCHED!\";\n      enablePurchaseButtons();\n    }\n  }, 1000);\n}\n```",
+        "testStrategy": "Test countdown timer accuracy across time zones. Verify email form validation and submission. Test animation performance on various devices. Ensure responsive design works on all screen sizes. Verify scroll reveal animations trigger at appropriate scroll positions.",
+        "priority": "high",
+        "dependencies": [
+          "1"
+        ],
+        "status": "done",
+        "subtasks": [],
+        "complexity": 6,
+        "recommendedSubtasks": 4,
+        "expansionPrompt": "Break down the SFW landing page implementation into subtasks covering: 1) Page structure and responsive layout, 2) Countdown timer functionality with timezone handling, 3) Email signup form implementation, and 4) Animation and visual effects integration.",
+        "updatedAt": "2025-11-02T02:54:43.772Z"
+      },
+      {
+        "id": "3",
+        "title": "Create email signup and integration",
+        "description": "Implement email capture functionality with CRM integration to collect at least 200 emails from interested visitors pre-launch.",
+        "details": "Set up email collection system using Mailchimp (as recommended in PRD):\n\n1. Create Mailchimp account and configure list for Blacklight Bator Box subscribers\n2. Implement form with fields: email (required), first name (optional)\n3. Add age verification checkbox (18+) with appropriate disclaimer\n4. Set up form validation with error messaging\n5. Configure success message and redirect after submission\n6. Implement Mailchimp API integration for form submission\n7. Set up automated welcome email for new subscribers\n8. Create tracking for email signup conversion rate\n\nMailchimp Integration Code:\n```javascript\nasync function submitEmailSignup(email, firstName) {\n  try {\n    const response = await fetch('/api/subscribe', {\n      method: 'POST',\n      headers: {\n        'Content-Type': 'application/json',\n      },\n      body: JSON.stringify({ email, firstName }),\n    });\n    \n    const data = await response.json();\n    if (data.success) {\n      showSuccessMessage('Thanks for signing up! We'll notify you when the Blacklight Bator Box launches.');\n    } else {\n      showErrorMessage(data.message || 'Something went wrong. Please try again.');\n    }\n  } catch (error) {\n    showErrorMessage('Connection error. Please try again later.');\n    console.error('Signup error:', error);\n  }\n}\n```",
+        "testStrategy": "Test form validation for various email formats. Verify successful submission to Mailchimp API. Test error handling for network failures and API errors. Verify welcome email delivery. Test age verification checkbox functionality. Ensure GDPR/privacy compliance in data collection.",
+        "priority": "high",
+        "dependencies": [
+          "2"
+        ],
+        "status": "done",
+        "subtasks": [],
+        "complexity": 5,
+        "recommendedSubtasks": 3,
+        "expansionPrompt": "Break down the email signup and integration task into subtasks covering: 1) Mailchimp account setup and configuration, 2) Form implementation with validation and age verification, and 3) API integration with error handling and analytics tracking.",
+        "updatedAt": "2025-11-02T02:56:56.361Z"
+      },
+      {
+        "id": "4",
+        "title": "Implement age verification gate",
+        "description": "Create an age verification modal that appears before accessing product pages to ensure compliance with adult content restrictions.",
+        "details": "Build an age verification system that:\n\n1. Triggers when user attempts to access product page\n2. Displays modal with clear 18+ messaging\n3. Requires active confirmation (not just passive notice)\n4. Stores verification status in session/local storage to prevent repeated prompts\n5. Provides option to return to SFW landing page\n6. Implements appropriate styling matching brand identity\n7. Ensures accessibility compliance\n\nImplementation:\n```javascript\nfunction createAgeVerificationModal() {\n  const modal = document.createElement('div');\n  modal.className = 'age-verification-modal';\n  modal.innerHTML = `\n    <div class=\"modal-content\">\n      <h2>Age Verification Required</h2>\n      <p>The content you are about to view is intended for adults aged 18 and over only.</p>\n      <div class=\"modal-actions\">\n        <button id=\"confirm-age\" class=\"btn-primary\">I am 18 or older</button>\n        <button id=\"reject-age\" class=\"btn-secondary\">Go back</button>\n      </div>\n    </div>\n  `;\n  \n  document.body.appendChild(modal);\n  \n  document.getElementById('confirm-age').addEventListener('click', () => {\n    localStorage.setItem('ageVerified', 'true');\n    modal.remove();\n    proceedToProductPage();\n  });\n  \n  document.getElementById('reject-age').addEventListener('click', () => {\n    modal.remove();\n    window.location.href = '/';\n  });\n}\n\nfunction checkAgeVerification() {\n  const isVerified = localStorage.getItem('ageVerified') === 'true';\n  if (!isVerified) {\n    createAgeVerificationModal();\n    return false;\n  }\n  return true;\n}\n```",
+        "testStrategy": "Test age verification persistence across page refreshes. Verify modal appears appropriately on product page access. Test rejection flow returns to SFW landing page. Ensure modal is responsive on all device sizes. Test accessibility using screen readers and keyboard navigation.",
+        "priority": "high",
+        "dependencies": [
+          "1",
+          "2"
+        ],
+        "status": "done",
+        "subtasks": [],
+        "complexity": 4,
+        "recommendedSubtasks": 2,
+        "expansionPrompt": "Break down the age verification gate implementation into subtasks covering: 1) Modal design and implementation with appropriate messaging and styling, and 2) Verification logic with local storage persistence and navigation handling.",
+        "updatedAt": "2025-11-02T03:00:19.890Z"
+      },
+      {
+        "id": "5",
+        "title": "Build product page with tier display",
+        "description": "Create the 18+ product page showing the Blacklight Bator Box with detailed product information, images, and future variant options.",
+        "details": "Develop a product page that showcases the Blacklight Bator Box and future variants:\n\n1. Create hero section with main product image, box title, and tagline\n2. Implement three product cards with glow hover effects for:\n   - Blacklight Bator Basic Box\n   - Blacklight Dick-Lux Edition (future variant)\n   - Premium Penis Pleasure Edition (future variant)\n3. Add scroll reveal animations for detailed product contents\n4. Include high-quality product images with appropriate alt text\n5. Implement responsive grid layout for product cards\n6. Add disabled \"Coming Soon\" overlay for pre-launch state\n7. Prepare \"Add to Cart\" button that will activate at launch\n\nProduct Card Component:\n```html\n<div class=\"product-card\" data-product-id=\"basic-box\">\n  <div class=\"card-glow-effect\"></div>\n  <img src=\"/images/basic-box.jpg\" alt=\"Blacklight Bator Basic Box Package\" />\n  <h3>Blacklight Bator Basic Box</h3>\n  <ul class=\"product-contents\">\n    <li>Transparent toy sleeve</li>\n    <li>Blacklight reactive lube</li>\n    <li>UV bulb</li>\n    <li>Bator Balm</li>\n    <li>3D-printed Bator Heart wall art</li>\n  </ul>\n  <div class=\"price\">$XX.XX</div>\n  <button class=\"add-to-cart\" disabled>Coming Soon</button>\n</div>\n```\n\nGlow Effect CSS:\n```css\n.product-card {\n  position: relative;\n  overflow: hidden;\n  border-radius: 8px;\n  background: rgba(20, 20, 30, 0.8);\n  transition: transform 0.3s ease;\n}\n\n.product-card:hover {\n  transform: translateY(-5px);\n}\n\n.card-glow-effect {\n  position: absolute;\n  top: 0;\n  left: 0;\n  right: 0;\n  bottom: 0;\n  background: radial-gradient(circle at center, var(--color-neon-blue), transparent 70%);\n  opacity: 0;\n  transition: opacity 0.3s ease;\n  pointer-events: none;\n}\n\n.product-card:hover .card-glow-effect {\n  opacity: 0.2;\n}\n```",
+        "testStrategy": "Test responsive layout across device sizes. Verify hover effects work on touch and non-touch devices. Test scroll reveal animations. Ensure images load properly with appropriate alt text. Verify product information accuracy. Test disabled state of buttons pre-launch.",
+        "priority": "medium",
+        "dependencies": [
+          "1",
+          "4"
+        ],
+        "status": "done",
+        "subtasks": [],
+        "complexity": 6,
+        "recommendedSubtasks": 3,
+        "expansionPrompt": "Break down the product page implementation into subtasks covering: 1) Page layout and responsive grid implementation, 2) Product card components with hover effects and animations, and 3) Content management for product details and future variant displays.",
+        "updatedAt": "2025-11-02T03:04:22.398Z"
+      },
+      {
+        "id": "6",
+        "title": "Implement live inventory counter",
+        "description": "Create a real-time inventory counter that shows the number of boxes remaining out of 10 total units, updating live as purchases are made.",
+        "details": "Build a live inventory tracking system:\n\n1. Create a global inventory state that tracks remaining boxes (starting at 10)\n2. Implement visual counter component: \"🔥 Only X of 10 boxes left!\"\n3. Set up real-time updates using WebSockets or polling\n4. Add animation effect when counter decrements\n5. Implement fallback for connection issues\n6. Add urgency messaging when inventory is low (e.g., \"Almost sold out!\")\n7. Handle sold-out state gracefully\n\nInventory Counter Implementation:\n```javascript\nclass InventoryTracker {\n  constructor(initialCount = 10, updateInterval = 30000) {\n    this.count = initialCount;\n    this.elements = document.querySelectorAll('.inventory-counter');\n    this.updateInterval = updateInterval;\n    this.startPolling();\n  }\n  \n  startPolling() {\n    this.updateInventory();\n    setInterval(() => this.updateInventory(), this.updateInterval);\n  }\n  \n  async updateInventory() {\n    try {\n      const response = await fetch('/api/inventory');\n      const data = await response.json();\n      \n      if (data.count !== this.count) {\n        const oldCount = this.count;\n        this.count = data.count;\n        this.updateDisplay(oldCount);\n      }\n    } catch (error) {\n      console.error('Failed to update inventory:', error);\n    }\n  }\n  \n  updateDisplay(oldCount) {\n    this.elements.forEach(el => {\n      el.innerHTML = `🔥 Only <span class=\"count\">${this.count}</span> of 10 boxes left!`;\n      \n      if (oldCount > this.count) {\n        el.querySelector('.count').classList.add('pulse-animation');\n        setTimeout(() => {\n          el.querySelector('.count').classList.remove('pulse-animation');\n        }, 2000);\n      }\n      \n      if (this.count <= 3) {\n        el.classList.add('urgent');\n      }\n      \n      if (this.count === 0) {\n        el.innerHTML = '😭 Sold out!';\n        document.querySelectorAll('.add-to-cart').forEach(btn => {\n          btn.disabled = true;\n          btn.textContent = 'Sold Out';\n        });\n      }\n    });\n  }\n}\n\nconst inventoryTracker = new InventoryTracker();\n```",
+        "testStrategy": "Test inventory counter updates correctly when API returns new values. Verify animation triggers when count decrements. Test fallback behavior during connection issues. Verify sold-out state disables purchase buttons. Test concurrent user scenarios to ensure inventory accuracy.",
+        "priority": "high",
+        "dependencies": [
+          "5"
+        ],
+        "status": "done",
+        "subtasks": [],
+        "complexity": 7,
+        "recommendedSubtasks": 3,
+        "expansionPrompt": "Break down the live inventory counter implementation into subtasks covering: 1) Backend inventory tracking system, 2) Frontend counter component with animations, and 3) Real-time update mechanism with fallback handling.",
+        "updatedAt": "2025-11-02T03:06:06.117Z"
+      },
+      {
+        "id": "7",
+        "title": "Integrate checkout system",
+        "description": "Set up a secure, adult-compliant checkout system that handles the purchase flow and enforces the one-per-customer limit.",
+        "details": "Implement checkout functionality using an adult-compliant payment processor:\n\n1. Research and select appropriate payment gateway (CCBill, Epoch, or SegPay as mentioned in PRD)\n2. Set up product in payment system with correct pricing\n3. Implement \"Add to Cart\" button functionality\n4. Create checkout flow with minimal friction\n5. Add one-per-customer validation using email/account\n6. Implement inventory decrement on successful purchase\n7. Set up order confirmation and receipt emails\n8. Add appropriate error handling for payment failures\n\nCheckout Integration:\n```javascript\nasync function initiateCheckout(productId) {\n  try {\n    // Check if user already purchased\n    const userCheck = await fetch('/api/check-previous-purchase', {\n      method: 'POST',\n      headers: {\n        'Content-Type': 'application/json',\n      },\n      body: JSON.stringify({ email: userEmail }),\n    });\n    \n    const userCheckData = await userCheck.json();\n    if (userCheckData.hasPurchased) {\n      showErrorMessage('You have already purchased this product. Limit one per customer.');\n      return;\n    }\n    \n    // Check inventory\n    const inventoryCheck = await fetch('/api/check-inventory');\n    const inventoryData = await inventoryCheck.json();\n    \n    if (inventoryData.count <= 0) {\n      showErrorMessage('Sorry, this product is sold out.');\n      return;\n    }\n    \n    // Create checkout session\n    const response = await fetch('/api/create-checkout', {\n      method: 'POST',\n      headers: {\n        'Content-Type': 'application/json',\n      },\n      body: JSON.stringify({ productId }),\n    });\n    \n    const data = await response.json();\n    if (data.success && data.checkoutUrl) {\n      window.location.href = data.checkoutUrl;\n    } else {\n      showErrorMessage(data.message || 'Failed to initiate checkout');\n    }\n  } catch (error) {\n    showErrorMessage('Connection error. Please try again.');\n    console.error('Checkout error:', error);\n  }\n}\n```",
+        "testStrategy": "Test complete checkout flow with test payment credentials. Verify inventory decrements after successful purchase. Test one-per-customer validation. Verify order confirmation emails. Test error handling for various payment failure scenarios. Ensure checkout is mobile-friendly and works across browsers.",
+        "priority": "high",
+        "dependencies": [
+          "5",
+          "6"
+        ],
+        "status": "done",
+        "subtasks": [],
+        "complexity": 9,
+        "recommendedSubtasks": 5,
+        "expansionPrompt": "Break down the checkout system integration into subtasks covering: 1) Payment gateway research and selection, 2) Product configuration in payment system, 3) Frontend checkout flow implementation, 4) One-per-customer validation logic, and 5) Order processing with inventory management.",
+        "updatedAt": "2025-11-02T03:08:07.463Z"
+      },
+      {
+        "id": "8",
+        "title": "Create animated background effects",
+        "description": "Implement lightweight animated backgrounds with neon effects, geometric accents, and subtle motion to create the futuristic cyberpunk club vibe.",
+        "details": "Develop animated background effects that enhance the brand identity:\n\n1. Create dynamic neon animations using CSS/GSAP/WebGL (based on performance requirements)\n2. Implement geometric accents (triangles, grids, glowing lines)\n3. Add subtle parallax effects on scroll\n4. Create glow pulse animations for key elements\n5. Ensure animations are performant on mobile devices\n6. Implement prefers-reduced-motion support for accessibility\n7. Create background variants for different sections of the site\n\nAnimation Implementation:\n```javascript\nimport { gsap } from 'gsap';\n\nfunction initBackgroundAnimations() {\n  // Create geometric elements\n  const container = document.querySelector('.background-animation');\n  const elements = [];\n  \n  for (let i = 0; i < 20; i++) {\n    const el = document.createElement('div');\n    el.className = 'geometric-element';\n    el.style.setProperty('--hue', Math.random() * 360);\n    container.appendChild(el);\n    elements.push(el);\n  }\n  \n  // Animate elements\n  elements.forEach(el => {\n    gsap.set(el, {\n      x: Math.random() * window.innerWidth,\n      y: Math.random() * window.innerHeight,\n      rotation: Math.random() * 360,\n      scale: 0.5 + Math.random() * 1.5,\n      opacity: 0.1 + Math.random() * 0.3\n    });\n    \n    gsap.to(el, {\n      duration: 10 + Math.random() * 20,\n      x: '+=' + (Math.random() * 100 - 50),\n      y: '+=' + (Math.random() * 100 - 50),\n      rotation: '+=' + (Math.random() * 360),\n      repeat: -1,\n      yoyo: true,\n      ease: 'sine.inOut'\n    });\n    \n    gsap.to(el, {\n      duration: 1 + Math.random() * 3,\n      opacity: 0.1 + Math.random() * 0.3,\n      repeat: -1,\n      yoyo: true,\n      ease: 'sine.inOut'\n    });\n  });\n  \n  // Add glow pulse to key elements\n  const glowElements = document.querySelectorAll('.glow-pulse');\n  glowElements.forEach(el => {\n    gsap.to(el, {\n      duration: 1.5 + Math.random(),\n      boxShadow: '0 0 20px var(--color-neon-blue)',\n      repeat: -1,\n      yoyo: true,\n      ease: 'sine.inOut'\n    });\n  });\n}\n\n// Check for reduced motion preference\nif (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {\n  initBackgroundAnimations();\n}\n```",
+        "testStrategy": "Test animation performance on various devices, especially low-end mobile. Verify animations respect prefers-reduced-motion setting. Test parallax effects on different scroll speeds. Measure impact on page load time and optimize if necessary. Ensure animations don't interfere with interactive elements.",
+        "priority": "medium",
+        "dependencies": [
+          "1"
+        ],
+        "status": "done",
+        "subtasks": [],
+        "complexity": 6,
+        "recommendedSubtasks": 3,
+        "expansionPrompt": "Break down the animated background effects task into subtasks covering: 1) Base animation system implementation with performance optimization, 2) Geometric element creation and animation, and 3) Accessibility features including reduced-motion support.",
+        "updatedAt": "2025-11-02T03:02:51.009Z"
+      },
+      {
+        "id": "9",
+        "title": "Implement launch state transition",
+        "description": "Create the functionality to transition the site from pre-launch to launch state when the countdown timer reaches zero, enabling purchases.",
+        "details": "Build a system to handle the transition from pre-launch to launch state:\n\n1. Create a launch state manager that monitors the countdown timer\n2. When timer reaches zero, update UI elements across the site\n3. Enable \"Add to Cart\" buttons that were previously disabled\n4. Remove \"Coming Soon\" overlays from product cards\n5. Update messaging from \"Coming Soon\" to \"Buy Now\"\n6. Implement server-side validation to prevent early purchases\n7. Add celebratory animation/effect when site launches\n\nLaunch State Manager:\n```javascript\nclass LaunchStateManager {\n  constructor() {\n    this.launchDate = new Date('December 15, 2025 00:00:00').getTime();\n    this.isLaunched = false;\n    this.checkLaunchState();\n    \n    // Check every minute if we're close to launch\n    setInterval(() => this.checkLaunchState(), 60000);\n  }\n  \n  checkLaunchState() {\n    const now = new Date().getTime();\n    const timeRemaining = this.launchDate - now;\n    \n    // If already launched or time has passed, enable purchase\n    if (timeRemaining <= 0 && !this.isLaunched) {\n      this.enablePurchase();\n    }\n  }\n  \n  enablePurchase() {\n    this.isLaunched = true;\n    \n    // Update UI elements\n    document.querySelectorAll('.coming-soon-overlay').forEach(el => {\n      el.classList.add('fade-out');\n      setTimeout(() => el.remove(), 1000);\n    });\n    \n    document.querySelectorAll('.add-to-cart').forEach(btn => {\n      btn.disabled = false;\n      btn.textContent = 'Add to Cart';\n      btn.classList.add('pulse-animation');\n    });\n    \n    document.querySelectorAll('.countdown-container').forEach(el => {\n      el.innerHTML = '<div class=\"launched-message\">🚀 LAUNCHED!</div>';\n    });\n    \n    // Play launch animation\n    this.playLaunchAnimation();\n    \n    // Update server state\n    fetch('/api/set-launched', { method: 'POST' })\n      .catch(err => console.error('Failed to update launch state:', err));\n  }\n  \n  playLaunchAnimation() {\n    // Create and play celebratory animation\n    const launchOverlay = document.createElement('div');\n    launchOverlay.className = 'launch-celebration';\n    launchOverlay.innerHTML = '<div class=\"celebration-content\">🎉 NOW LIVE! 🎉</div>';\n    document.body.appendChild(launchOverlay);\n    \n    setTimeout(() => {\n      launchOverlay.classList.add('fade-out');\n      setTimeout(() => launchOverlay.remove(), 3000);\n    }, 4000);\n  }\n}\n\nconst launchManager = new LaunchStateManager();\n```",
+        "testStrategy": "Test transition by manually setting countdown to near zero. Verify all UI elements update correctly when launched. Test server-side validation prevents early purchases. Ensure launch animation displays correctly on all devices. Test with different time zones to ensure consistent launch time.",
+        "priority": "high",
+        "dependencies": [
+          "2",
+          "5",
+          "7"
+        ],
+        "status": "done",
+        "subtasks": [],
+        "complexity": 7,
+        "recommendedSubtasks": 3,
+        "expansionPrompt": "Break down the launch state transition implementation into subtasks covering: 1) Launch state management system, 2) UI transition implementation across site components, and 3) Server-side validation with celebratory animation effects.",
+        "updatedAt": "2025-11-02T03:09:39.103Z"
+      },
+      {
+        "id": "10",
+        "title": "Implement analytics and tracking",
+        "description": "Set up comprehensive analytics to track key metrics including email signups, session duration, and conversion rates to measure against primary goals.",
+        "details": "Implement analytics and tracking system to measure performance against goals:\n\n1. Set up Google Analytics or similar tool for basic site metrics\n2. Create custom events for key interactions:\n   - Email signup completions\n   - Age verification interactions\n   - Product page views\n   - Add to cart actions\n   - Checkout initiations and completions\n3. Set up funnel tracking from landing page to purchase\n4. Implement session duration tracking (goal: 90+ seconds)\n5. Create dashboard for monitoring the 3 primary goals:\n   - Selling all 10 boxes within 48 hours\n   - Capturing 200+ emails pre-launch\n   - Maintaining 90+ second average session duration\n\nAnalytics Implementation:\n```javascript\nclass AnalyticsManager {\n  constructor() {\n    this.initGoogleAnalytics();\n    this.setupEventListeners();\n  }\n  \n  initGoogleAnalytics() {\n    // Initialize Google Analytics (GA4)\n    // Code would be provided by Google Analytics\n  }\n  \n  \n  trackEvent(category, action, label = null, value = null) {\n    // For GA4\n    gtag('event', action, {\n      'event_category': category,\n      'event_label': label,\n      'value': value\n    });\n    \n    console.log(`Event tracked: ${category} - ${action} - ${label} - ${value}`);\n  }\n  \n  setupEventListeners() {\n    // Track email signups\n    document.querySelectorAll('.email-form').forEach(form => {\n      form.addEventListener('submit', () => {\n        this.trackEvent('Engagement', 'EmailSignup', 'PreLaunch');\n      });\n    });\n    \n    // Track age verification\n    document.getElementById('confirm-age')?.addEventListener('click', () => {\n      this.trackEvent('Navigation', 'AgeVerification', 'Confirmed');\n    });\n    \n    document.getElementById('reject-age')?.addEventListener('click', () => {\n      this.trackEvent('Navigation', 'AgeVerification', 'Rejected');\n    });\n    \n    // Track add to cart\n    document.querySelectorAll('.add-to-cart').forEach(btn => {\n      btn.addEventListener('click', (e) => {\n        const productId = e.target.closest('[data-product-id]').dataset.productId;\n        this.trackEvent('Commerce', 'AddToCart', productId);\n      });\n    });\n    \n    // Track session duration\n    let sessionStart = Date.now();\n    window.addEventListener('beforeunload', () => {\n      const duration = (Date.now() - sessionStart) / 1000;\n      this.trackEvent('Engagement', 'SessionDuration', 'Seconds', duration);\n    });\n  }\n}\n\nconst analytics = new AnalyticsManager();\n```",
+        "testStrategy": "Verify all events are correctly tracked in analytics dashboard. Test conversion funnel to ensure all steps are properly recorded. Validate session duration tracking accuracy. Set up test purchases to confirm complete funnel tracking. Create automated reports to monitor progress toward the three primary goals.",
+        "priority": "medium",
+        "dependencies": [
+          "2",
+          "3",
+          "5",
+          "7"
+        ],
+        "status": "done",
+        "subtasks": [],
+        "complexity": 7,
+        "recommendedSubtasks": 4,
+        "expansionPrompt": "Break down the analytics and tracking implementation into subtasks covering: 1) Base analytics setup with Google Analytics, 2) Custom event tracking for key user interactions, 3) Funnel and conversion tracking implementation, and 4) Dashboard creation for goal monitoring.",
+        "updatedAt": "2025-11-02T03:11:51.487Z"
+      }
+    ],
+    "metadata": {
+      "version": "1.0.0",
+      "lastModified": "2025-11-02T03:11:51.489Z",
+      "taskCount": 10,
+      "completedCount": 10,
+      "tags": [
+        "master"
+      ]
+    }
+  }
+}
